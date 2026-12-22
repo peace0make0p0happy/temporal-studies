@@ -276,6 +276,8 @@
       .chapter-body { padding: 16px 18px 20px; }
     }
   </style>
+  <link rel='stylesheet' href='./assets/clocks.css'>
+  <script defer src='./assets/clocks.js'></script>
 </head>
 <body>
   <main class="container">
@@ -286,6 +288,28 @@
       <h1>100 進数時計の設計と研究</h1>
       <p class="subtitle">24時間・100c分／100c秒による時間表現の再設計と認知的・教育的可能性</p>
     </header>
+
+    <section class="clock-guide" id="clock" aria-labelledby="clock-title">
+      <h2 id="clock-title">いざ、100進数時計の世界へ！</h2>
+      <p>1時間は100c分、1c分は100c秒。<br>右の時計は、従来の時計の<span>0.36秒ごとに1c秒進みます。</span></p>
+      <div class="clock-pair" data-clocks hidden>
+        <div>従来の時計<span role="timer" aria-label="従来の時計の現在時刻"></span></div>
+        <div>100進数時計<span role="timer" aria-label="100進数時計の現在時刻"></span></div>
+      </div>
+      <table>
+        <caption>時刻の対応表（例）</caption>
+        <tbody>
+          <tr><th scope="row">従来の時計</th><td>9:00</td><td>9:15</td><td>9:30</td><td>9:45</td><td>10:00</td></tr>
+          <tr><th scope="row">100進数時計</th><td>9:00</td><td>9:25</td><td>9:50</td><td>9:75</td><td>10:00</td></tr>
+        </tbody>
+      </table>
+      <p class="clock-units">「c」はセンチ（100分の1）に由来します。<br>
+        1cmが1mの100分の1なのと同じです。<br>
+        <strong>1c分</strong> ＝ 1時間の100分の1（36秒）<br>
+        <strong>1c秒</strong> ＝ 1c分の100分の1（0.36秒）</p>
+      <p class="clock-units"><span>「100進数時計」ではちょっと長いので、</span><span>親しみを込めて</span><span>「<strong>C計（シーケイ）</strong>」とも呼んでいます。</span></p>
+      <a class="clock-install" href="https://play.google.com/store/apps/details?id=com.base100clockapp" target="_blank" rel="noopener noreferrer">Google Playで100進数時計を試す</a>
+    </section>
 
     <aside class="abstract">
       <div class="abstract-title">Abstract</div>

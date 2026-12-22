@@ -1,0 +1,59 @@
+.clock-guide {
+  max-width: 780px;
+  margin: 22px auto 28px;
+  padding: 18px clamp(10px, 3vw, 26px);
+  background: rgba(255,255,255,.96);
+  border: 1px solid #d6dfe7;
+  border-radius: 16px;
+  text-align: center;
+  color: #18283b;
+  text-shadow: none;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.clock-guide h2 { font-size: 1.12rem; line-height: 1.5; margin: 0; }
+.clock-guide p { font-size: .92rem; margin: 6px 0 14px; }
+.clock-guide a { display: inline-block; margin-top: 12px; color: #00657d; font-size: .9rem; font-weight: 600; text-underline-offset: 3px; }
+.clock-pair:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f1f5f9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.clock-pair > div { padding: 12px 0; font-size: .84rem; font-weight: 600; }
+.clock-pair > div + div { background: #102a42; color: #edfaff; }
+.clock-pair [role=timer] {
+  display: block;
+  font: 600 clamp(1.2rem, 6.2vw, 2.8rem)/1.25 Consolas, monospace;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+}
+.clock-pair [role=timer] small { font-size: 75%; }
+.clock-pair > div + div [role=timer] { color: #83eaff; }
+.clock-guide table { border-collapse: collapse; width: 100%; font-size: clamp(.76rem, 3vw, .94rem); font-variant-numeric: tabular-nums; }
+.clock-guide caption { padding: 14px 0 6px; font-size: .85rem; color: #475569; }
+.clock-guide th, .clock-guide td { border-top: 1px solid #dde5ec; padding: 6px 1px; }
+.clock-guide th { text-align: left; }
+.clock-guide tr:last-child { color: #00657d; font-weight: bold; }
+.wrap .cta-row { justify-content: center; }
+@media (max-width: 420px) {
+  .wrap .btn.primary { font-size: .875rem; padding-inline: 8px; }
+}
+.clock-guide p span { display: inline-block; }
+.clock-guide .clock-units {
+  margin: 10px 0 0;
+  color: #475569;
+  font-size: .84rem;
+  line-height: 1.8;
+}
+.clock-guide .clock-install {
+  background: #00657d;
+  color: white;
+  padding: 12px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: clamp(.82rem, 3.6vw, .95rem);
+}
+.clock-guide .clock-install:hover { background: #10405b; }
