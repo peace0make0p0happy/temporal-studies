@@ -139,6 +139,11 @@
       font-weight: 600;
       cursor: pointer;
     }
+    #detailDialog h3 { font-size: 1.05rem; margin: 0; }
+    #detailDialog h3 + p { margin: 6px 0 14px; }
+    #detailDialog section + section { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; }
+    #detailDialog section + section .dialog-actions { margin-top: 14px; }
+    #detailDialog section + section .dialog-actions { flex-direction: column; align-items: flex-start; }
     dialog {
       max-width: 560px;
       width: calc(100% - 32px);
@@ -238,7 +243,7 @@
         <img class="card-thumb" src="./assets/information_science.jpg" alt="情報科学のイメージ" />
       </article>
 
-      <article class="card">
+      <article class="card" id="education">
         <div class="card-body">
           <div>
             <h2>4. 教育・認知</h2>
@@ -259,74 +264,115 @@
       </div>
       <nav class="footer-links" aria-label="関連リンク">
         <a href="https://play.google.com/store/apps/details?id=com.base100clockapp" target="_blank" rel="noopener noreferrer">100進数時計アプリ（Google Play）</a>
+        <a href="https://www.youtube.com/@100pii_time" target="_blank" rel="noopener noreferrer">YouTube「100ぴいのじかん」</a>
         <a href="./goods.html">グッズ・無料ぬりえ</a>
         <button type="button" class="contact-open" aria-haspopup="dialog" hidden>お問い合わせ</button>
       </nav>
     </footer>
   </div>
 
-  <dialog id="detailDialog">
+  <dialog id="detailDialog" aria-labelledby="dialogTitle">
     <h2 id="dialogTitle" style="margin-top:0;"></h2>
-    <p id="dialogBody"></p>
-    <div class="dialog-actions">
-      <a class="btn primary" id="dialogLink" href="#" target="_blank" rel="noopener noreferrer">関連リンクを開く</a>
-      <button class="btn" type="button" id="closeDialog">閉じる</button>
-    </div>
+    <div id="dialogSections"></div>
   </dialog>
 
+  <template id="detailSection">
+    <section>
+      <h3></h3>
+      <p></p>
+      <div class="dialog-actions">
+        <a class="btn primary" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </section>
+  </template>
+
   <script>
+    // 各テーマの sections に紹介を追加できます。heading を省略すると見出しは表示されません。
     const DETAILS = {
       physics: {
         title: "哲学・物理",
-        body: "こちらの活動は、当面未定とさせていただきます。 (2026/12/21)",
-        url: "./upcoming.html",
-        label: "ページ無し"
+        sections: [
+          {
+            body: "こちらの活動は、当面未定とさせていただきます。 (2026/12/21)",
+            url: "./upcoming.html",
+            label: "ページ無し"
+          }
+        ]
       },
       mathematics: {
         title: "数学",
-        body: "こちらの活動は、当面未定とさせていただきます。 (2026/12/21)",
-        url: "./upcoming.html",
-        label: "ページ無し"
+        sections: [
+          {
+            body: "こちらの活動は、当面未定とさせていただきます。 (2026/12/21)",
+            url: "./upcoming.html",
+            label: "ページ無し"
+          }
+        ]
       },
       information_science: {
         title: "情報科学",
-        body: "こちらの活動は、お知らせが有り次第、ページ作成いたたします。 (2026/12/21)",
-        url: "./upcoming.html",
-        label: "ページ無し"
+        sections: [
+          {
+            body: "こちらの活動は、お知らせが有り次第、ページ作成いたたします。 (2026/12/21)",
+            url: "./upcoming.html",
+            label: "ページ無し"
+          }
+        ]
       },
       education: {
         title: "教育・認知",
-        body: "100 進数時計は、従来の 60 進数時計より、教育分野において優位であることが分かっております。",
-        url: "./base100.html",
-        label: "詳細を閲覧する"
+        sections: [
+          {
+            heading: "100 進数時計",
+            body: "100 進数時計は、従来の 60 進数時計より、教育分野において優位であることが分かっております。",
+            url: "./base100.html",
+            label: "詳細を閲覧する"
+          },
+          {
+            heading: "YouTube「100ぴいのじかん」",
+            body: "そっくりな仲間を数えたり、胸の時計を探したり。親子で数や時間に親しめる知育アニメです。",
+            url: "./100pii_time.html",
+            label: "YouTubeチャンネルの詳細を閲覧する"
+          }
+        ]
       }
     };
 
     const dialog = document.getElementById("detailDialog");
     const titleEl = document.getElementById("dialogTitle");
-    const bodyEl = document.getElementById("dialogBody");
-    const linkEl = document.getElementById("dialogLink");
+    const sectionsEl = document.getElementById("dialogSections");
+    const template = document.getElementById("detailSection");
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "btn";
+    closeButton.id = "closeDialog";
+    closeButton.textContent = "閉じる";
+    closeButton.addEventListener("click", () => dialog.close());
+
+    function createSection({ heading, body, url, label }) {
+      const section = template.content.firstElementChild.cloneNode(true);
+      const headingEl = section.querySelector("h3");
+      if (heading) headingEl.textContent = heading;
+      else headingEl.remove();
+      section.querySelector("p").textContent = body;
+      const link = section.querySelector("a");
+      link.href = url;
+      link.textContent = label;
+      link.addEventListener("click", () => dialog.close());
+      return section;
+    }
 
     document.querySelectorAll("button[data-topic]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const item = DETAILS[btn.dataset.topic];
-        if (!item) return;
+        if (!item?.sections.length) return;
         titleEl.textContent = item.title;
-        bodyEl.textContent = item.body;
-        linkEl.href = item.url;
-        linkEl.textContent = item.label;
+        sectionsEl.replaceChildren(...item.sections.map(createSection));
+        sectionsEl.lastElementChild.querySelector(".dialog-actions").append(closeButton);
         dialog.showModal();
       });
     });
 
-    linkEl.addEventListener("click", () => {
-      if (dialog.open) {
-        dialog.close();
-      }
-      dialog.classList.remove("is-open");
-    });
-
-    document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", (e) => {
       if (e.target === dialog) dialog.close();
     });
