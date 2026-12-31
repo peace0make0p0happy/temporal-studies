@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>100ぴいのグッズ・無料ぬりえ | 時間研究所</title>
-  <meta name="description" content="時間研究所のマスコット、100ぴいのクリスマスぬりえと、1から9までのかずあそびを無料でダウンロードできます。">
+  <meta name="description" content="時間研究所のマスコット、100ぴいと数字や形を学べるシリーズぬりえと、季節の特別ぬりえを無料でダウンロードできます。">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -36,17 +36,18 @@
     .home { font-size: .9rem; }
     h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 18px 0 4px; }
     p { margin: 0; }
-    section {
+    nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; color: #15536a; font-weight: bold; }
+    section { scroll-margin-top: 16px; margin-top: 36px; border-top: 1px solid #11182730; padding-top: 22px; }
+    h2 { font-size: clamp(1.2rem, 3vw, 1.5rem); margin: 0 0 20px; line-height: 1.5; }
+    article {
       display: grid;
       grid-template-columns: 31% 1fr;
       align-items: center;
       gap: clamp(22px, 5vw, 48px);
-      margin-top: 26px;
-      padding-top: 28px;
-      border-top: 1px solid #11182730;
     }
+    article + article { margin-top: 28px; padding-top: 28px; border-top: 1px dashed #11182730; }
     img { display: block; width: 100%; box-shadow: 0 4px 16px #11182724; }
-    h2 { font-size: clamp(1.15rem, 3vw, 1.5rem); margin: 0 0 10px; line-height: 1.5; }
+    h3 { font-size: clamp(1.1rem, 2.6vw, 1.3rem); margin: 0 0 10px; line-height: 1.5; }
     .details { margin: 14px 0; color: #475569; font-size: .9rem; }
     .download {
       display: inline-block;
@@ -60,8 +61,9 @@
     .download:hover { background: #235064; }
     a:focus-visible { outline: 3px solid #187399; outline-offset: 4px; }
     @media (max-width: 640px) {
-      section { grid-template-columns: 1fr; gap: 18px; text-align: center; padding-top: 20px; }
-      img { width: min(44%, 150px); margin: auto; }
+      section { text-align: center; }
+      article { grid-template-columns: 1fr; gap: 18px; }
+      img { width: min(70%, 210px); margin: auto; }
       .download { width: 100%; padding-inline: 6px; }
     }
   </style>
@@ -71,14 +73,42 @@
     <a class="home" href="./index.html">← 時間研究所トップへ</a>
     <h1>100ぴいのグッズ</h1>
     <p>100ぴいのグッズは、今後販売を予定しています。<br>現在は、ぬりえを無料でダウンロードできます。</p>
-    <section aria-labelledby="christmas">
-      <img src="./presents/100pii-christmas-2026.png" alt="サンタ帽をかぶった100ぴいとクリスマスツリーのぬりえ">
-      <div>
-        <h2 id="christmas">クリスマスぬりえと<wbr>かずあそび</h2>
-        <p>サンタ帽の100ぴいを好きな色でぬってみよう！<br>2枚目は、つえのしまをぬりながら、1から9まで数えてみよう。</p>
-        <p class="details">PDF（A4・全2ページ）｜白黒印刷用</p>
-        <a class="download" href="./presents/100pii-christmas-2026.pdf" download>無料でダウンロード</a>
-      </div>
+    <nav aria-label="ぬりえの種類">
+      <a href="#series">シリーズぬりえ</a>
+      <a href="#seasonal">シーズン特別ぬりえ</a>
+    </nav>
+    <section id="series" aria-labelledby="series-title">
+      <h2 id="series-title">シリーズぬりえ</h2>
+      <article>
+        <img src="./presents/100pii-vol1.png" alt="虹の下にいる100ぴいと星のぬりえ">
+        <div>
+          <h3>Vol.1　すうじの知育ぬりえ</h3>
+          <p>おほしさまは、いくつあるかな？<br>100ぴいと星を好きな色でぬってみよう。2枚目は、つえのしまをひとつずつぬりながら、1から9まで数えてみよう。</p>
+          <p class="details">PDF（A4・全2ページ）｜白黒印刷用</p>
+          <a class="download" href="./presents/100pii-vol1.pdf" download>Vol.1を無料でダウンロード</a>
+        </div>
+      </article>
+      <article>
+        <img src="./presents/100pii-vol2.png" alt="100ぴいと空に浮かぶ丸・三角・四角のぬりえ">
+        <div>
+          <h3>Vol.2　かたちの知育ぬりえ</h3>
+          <p>まる、さんかく、しかく。かどが3つあるのはどれかな？<br>2枚目は、同じ形を線でつないだり、形ごとに数をかぞえたりしてみよう。</p>
+          <p class="details">PDF（A4・全2ページ）｜白黒印刷用</p>
+          <a class="download" href="./presents/100pii-vol2.pdf" download>Vol.2を無料でダウンロード</a>
+        </div>
+      </article>
+    </section>
+    <section id="seasonal" aria-labelledby="seasonal-title">
+      <h2 id="seasonal-title">シーズン特別ぬりえ</h2>
+      <article>
+        <img src="./presents/100pii-christmas-2026.png" alt="サンタ帽をかぶった100ぴいとクリスマスツリーのぬりえ">
+        <div>
+          <h3>クリスマスぬりえと<wbr>かずあそび</h3>
+          <p>サンタ帽の100ぴいを好きな色でぬってみよう！<br>2枚目は、つえのしまをぬりながら、1から9まで数えてみよう。</p>
+          <p class="details">PDF（A4・全2ページ）｜白黒印刷用</p>
+          <a class="download" href="./presents/100pii-christmas-2026.pdf" download>無料でダウンロード</a>
+        </div>
+      </article>
     </section>
   </main>
 </body>
